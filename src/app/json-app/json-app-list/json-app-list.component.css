@@ -1,0 +1,44 @@
+/* Modern CSS Reset for the Table */
+.fly-table {
+  border-collapse: collapse; /* Ensures borders don't have spaces between them :cite[2]:cite[4] */
+  margin: 25px 0;
+  font-size: 0.9em;
+  font-family: sans-serif;
+  min-width: 100%;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.15); /* Adds a subtle shadow for depth :cite[4] */
+  text-align: left; /* Improves readability :cite[8] */
+}
+
+/* Styling the Header with Fly Emirates Colors */
+.fly-table thead tr {
+  background-color: #000000; /* Emirates Black */
+  color: #ffffff;
+  text-align: left;
+}
+
+/* Spacing and layout for header and data cells */
+.fly-table th,
+.fly-table td {
+    padding: 12px 15px; /* Adds comfortable space inside cells :cite[4] */
+}
+
+/* Styling the Table Rows */
+.fly-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+  background-color: #ffffff; /* White background for rows */
+}
+
+.fly-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3; /* Light grey for even rows */
+}
+
+.fly-table tbody tr:last-of-type {
+  border-bottom: 2px solid #D01921; /* Emirates Red for the last row bottom border :cite[4] */
+}
+
+/* Hover Effect for Interactivity */
+.fly-table tbody tr:hover {
+  background-color: #f8d7da; /* A very light red on hover */
+  font-weight: bold;
+  color: #D01921; /* Emirates Red for text on hover :cite[1]:cite[4] */
+}

@@ -1,0 +1,120 @@
+<div class="container mt-4">
+  <h2 class="text-center">Create a new app</h2>
+  
+  <form [formGroup]="jsonAppForm" (ngSubmit)="createJsonApp()">
+    <div class="form-group mx-sm-3 mb-2">
+      <label for="appName">App Name</label>
+      <input
+        id="appName"
+        class="form-control"
+        formControlName="appName"
+        placeholder="App's name"
+        [readOnly]="isEditMode"
+      />
+      <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appName')?.hasError('required') && jsonAppForm.get('appName')?.touched"
+        >
+        App Name required
+      </div>
+      <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appName')?.hasError('minlength') && jsonAppForm.get('appName')?.touched"
+        >
+        App Name must have at least 2 characters
+      </div>
+      <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appName')?.hasError('appExists')"
+        >
+        App Name already exist
+      </div>
+    </div>
+
+    <div formGroupName="appData">
+      
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="appPath">App Path</label>
+        <input
+          id="appPath"
+          class="form-control"
+          formControlName="appPath"
+          placeholder="App's path"
+          [readOnly]="isEditMode"
+        />
+        <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appData.appPath')?.hasError('required') && jsonAppForm.get('appData.appPath')?.touched"
+        >
+          App Path required
+        </div>
+        <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appData.appPath')?.hasError('minlength') && jsonAppForm.get('appData.appPath')?.touched"
+        >
+          Path too short (minimum 2 characters)
+        </div>
+      </div>
+
+      <!-- App Owner Field (now inside the appData group) -->
+      <div class="form-group mx-sm-3 mb-2">
+        <label for="appOwner">App Owner</label>
+        <input
+          id="appOwner"
+          class="form-control"
+          formControlName="appOwner"
+          placeholder="App's owner"
+        />
+        <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appData.appOwner')?.hasError('required') && jsonAppForm.get('appData.appOwner')?.touched"
+        >
+          App Owner required
+        </div>
+        <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appData.appOwner')?.hasError('minlength') && jsonAppForm.get('appData.appOwner')?.touched"
+        >
+          Owner name too short (minimum 2 characters)
+        </div>
+      </div>
+
+      <!-- Is Valid Field (now inside the appData group) -->
+      <div class="form-group mx-sm-3 mb-4">
+        <label for="isValid">Is Valid</label>
+        <select
+          id="isValid"
+          class="form-control"
+          formControlName="isValid"
+        >
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+        <div
+          class="alert alert-danger alert-dismissible fade show mt-1"
+          *ngIf="jsonAppForm.get('appData.isValid')?.hasError('required') && jsonAppForm.get('appData.isValid')?.touched"
+        >
+          Please select if the app is valid
+        </div>
+      </div>
+
+    </div>
+
+    <div class="form-group mx-sm-3 mb-2">
+      <button 
+        type="submit" 
+        class="btn btn-primary"
+        [disabled]="!jsonAppForm.valid"
+      >
+        Create App
+      </button>
+      <button 
+        type="button" 
+        class="btn btn-secondary ml-2"
+        (click)="cancelCreation()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

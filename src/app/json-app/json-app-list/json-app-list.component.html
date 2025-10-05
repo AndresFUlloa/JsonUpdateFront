@@ -1,0 +1,56 @@
+<div class="container-fluid">
+  <div class="table-header">
+    <h5 class="table-title" style="width: 100%; text-align: center;">Json Apps</h5>
+    
+  </div>
+  <div class="row">
+    <div class="form-group mb-3" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Search by app name..."
+        style="width: 300px;"
+        (input)="filterApps($any($event.target).value)"
+      />
+  </div>
+  <div class="row" style="width: 95%; margin-left: auto; margin-right: auto;">
+    <button class="btn-add-app" style="width: auto;" (click)="redirectToCreate()">
+      <span class="btn-icon">+</span>
+      Add
+    </button>
+    <table class="fly-table">
+      <thead>
+        <tr>
+          <th>App Name</th>
+          <th>App Path</th>
+          <th>App Owner</th>
+          <th>Is Valid</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let jsonApp of filteredApps">
+          <td>{{jsonApp.appName}}</td>
+          <td>{{jsonApp.appData.appPath}}</td>
+          <td>{{jsonApp.appData.appOwner}}</td>
+          <td>{{jsonApp.appData.isValid}}</td>
+          <td class="actions-cell">
+            <button
+              class="btn-action btn-update"
+              (click)="onUpdate(jsonApp.appName)"
+              title="Edit app">
+              ✏️ Update
+            </button>
+
+            <button
+              class="btn-action btn-delete"
+              (click)="onDelete(jsonApp.appName)"
+              title="Delete app">
+              🗑️ Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
